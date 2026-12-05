@@ -1,0 +1,8 @@
+Machine Learning is a field of AI that learns patterns from data.
+Supervised learning uses labeled training data.
+Unsupervised learning finds patterns in unlabeled data.
+A decision tree makes predictions using feature-based decisions.
+Random Forest combines multiple decision trees.
+Binary search works on sorted arrays.
+A stack follows the Last In First Out principle.
+A queue follows the First In First Out principle.

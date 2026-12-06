@@ -1,20 +1,29 @@
-# AI Study Assistant – Streaming, Tool Calling & Document Retrieval
+# AI Study Assistant – LLM Orchestration, Tool Calling & Document Retrieval
 
-A full-stack AI Study Assistant built using **Python, LangChain, Groq, Streamlit, and Supabase**. The application allows users to interact with an AI assistant, save private study notes, upload documents, and retrieve relevant information automatically.
+A full-stack AI Study Assistant built using **Python, LangChain, Groq, Streamlit, and Supabase**. It enables users to interact with an AI assistant, manage private study notes, upload documents, and retrieve relevant information automatically.
 
-Powered by Groq's `openai/gpt-oss-120b` model, the assistant supports streaming responses, tool calling, structured outputs, automatic note retrieval, persistent chat history, and usage monitoring.
+Powered by Groq's `openai/gpt-oss-120b` model, the application demonstrates practical LLM orchestration through streaming responses, tool calling, structured outputs, automatic document retrieval, persistent conversation history, authentication, and usage monitoring.
+
+## Live Demo
+
+🚀 **[Try AI Study Assistant](https://ai-study-assistant-tooll.streamlit.app/)**
+
+**GitHub Repository:** [Streaming Tool-Using AI Assistant](https://github.com/vsambashivareddy2038/streaming-tool-using-ai-assistant)
 
 ## Features
 
-### AI Assistant & LLM Orchestration
+### 1. AI Assistant & LLM Orchestration
+
 - **Conversational AI:** Interact with an LLM through a conversational interface.
 - **Streaming responses:** Display AI-generated responses incrementally.
 - **Tool calling:** Execute Python tools through LangChain tool integration.
 - **Automatic note retrieval:** Automatically search relevant saved notes and uploaded documents when answering educational questions.
 - **Context-aware responses:** Generate answers using retrieved user-provided study materials.
 - **Structured outputs:** Use Pydantic schemas to validate model-generated classification results.
+- **Conversation history:** Maintain contextual conversations across interactions.
 
-### User Authentication & Data Management
+### 2. Authentication & User Data Management
+
 - **User authentication:** Email/password signup and login using Supabase Auth.
 - **Private study notes:** Create and save notes associated with individual user accounts.
 - **Document uploads:** Upload TXT, PDF, and DOCX files.
@@ -23,8 +32,10 @@ Powered by Groq's `openai/gpt-oss-120b` model, the assistant supports streaming 
 - **Persistent chat history:** Save and retrieve conversations across sessions.
 - **Note management:** View and delete individual saved notes.
 - **Conversation management:** Maintain separate chat sessions and delete saved conversations.
+- **User-level data isolation:** Use Supabase Row Level Security (RLS) to restrict access to individual users' data.
 
-### Reliability & Monitoring
+### 3. Reliability & Monitoring
+
 - **Input validation:** Validate tool arguments and structured outputs.
 - **Parallel execution:** Execute independent tool calls concurrently where applicable.
 - **Retry handling:** Retry supported transient API failures.
@@ -49,6 +60,8 @@ Powered by Groq's `openai/gpt-oss-120b` model, the assistant supports streaming 
 | Document Processing | pypdf, python-docx |
 | Environment Management | Python-dotenv |
 | Parallel Execution | ThreadPoolExecutor |
+| Deployment | Streamlit Community Cloud |
+| Version Control | Git & GitHub |
 
 ## Project Structure
 
@@ -56,27 +69,24 @@ Powered by Groq's `openai/gpt-oss-120b` model, the assistant supports streaming 
 level2capstone/
 │
 ├── .streamlit/
-│   └── secrets.toml
+│   └── secrets.toml          # Local secrets (not committed)
 │
-├── notes/
-│   └── study_notes.txt
+├── app.py                    # LLM orchestration and streaming
+├── streamlit_app.py          # Streamlit application and authentication
+├── tools.py                  # Calculator, note search and other tools
+├── limits.py                 # API usage limits and quota management
+├── schemas.py                # Pydantic schemas
+├── reliability.py            # Retry and error handling
+├── monitoring.py             # Usage and performance monitoring
 │
-├── app.py
-├── streamlit_app.py
-├── tools.py
-├── limits.py
-├── schemas.py
-├── reliability.py
-├── monitoring.py
-│
-├── supabase_setup.sql
-├── requirements.txt
-├── .env.example
+├── supabase_setup.sql        # Database and security setup
+├── requirements.txt          # Python dependencies
+├── .env.example              # Environment variable template
 ├── .gitignore
 └── README.md
 ```
 
-**File responsibilities:**
+### File Responsibilities
 
 | File | Responsibility |
 |---|---|
@@ -91,7 +101,7 @@ level2capstone/
 
 ## Installation & Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/vsambashivareddy2038/streaming-tool-using-ai-assistant.git
@@ -99,7 +109,7 @@ git clone https://github.com/vsambashivareddy2038/streaming-tool-using-ai-assist
 cd streaming-tool-using-ai-assistant
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create and Activate a Virtual Environment
 
 ```bash
 python -m venv venv
@@ -111,13 +121,13 @@ Windows PowerShell:
 .\venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Configure Environment Variables
 
 Create a `.env` file in the project root using `.env.example` as a reference.
 
@@ -132,6 +142,7 @@ SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 ```
 
 **Important:**
+
 - Obtain your Groq API key from the Groq developer platform.
 - Obtain your Supabase URL and publishable/anon key from your Supabase project settings.
 - The service role key is used only for privileged server-side quota operations.
@@ -142,12 +153,15 @@ SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 1. Create a Supabase project.
 2. Open the Supabase SQL Editor.
 3. Execute the SQL statements from `supabase_setup.sql`.
-4. Configure the required authentication settings.
-5. Ensure the private storage bucket and Row Level Security (RLS) policies are configured.
+4. Configure email/password authentication.
+5. Configure the required private storage bucket.
+6. Ensure Row Level Security (RLS) policies are enabled and correctly configured.
 
-The database setup creates the required tables and security policies for private user notes, chat sessions, and chat messages.
+The database setup provides the required tables and security policies for private user notes, chat sessions, chat messages, and uploaded documents.
 
-### 6. Run the application
+For production email authentication, configure a custom SMTP provider in Supabase.
+
+### 6. Run the Application
 
 Start the Streamlit application:
 
@@ -169,7 +183,9 @@ http://localhost:8501
 | Notes Search | Searches the authenticated user's private notes and uploaded documents |
 | Date and Time | Retrieves the computer's local date and time |
 
-The assistant determines when note retrieval is relevant and calls the search tool automatically for suitable educational questions.
+The assistant determines when note retrieval is relevant and automatically invokes the search tool for suitable educational questions.
+
+Users do not need to explicitly request a note search every time.
 
 ## Document Upload Support
 
@@ -179,7 +195,9 @@ Users can upload:
 - `.pdf` – PDF documents
 - `.docx` – Microsoft Word documents
 
-The application extracts document text and saves it with the authenticated user's notes. This content can subsequently be retrieved to answer questions and summarize study materials.
+The application extracts document text and associates it with the authenticated user's account.
+
+The extracted content can subsequently be retrieved to answer questions, explain concepts, compare topics, and summarize study materials.
 
 ## Example Interactions
 
@@ -197,9 +215,7 @@ Calculate 125 * 48.
 What is the current date and time?
 ```
 
-Users do not need to explicitly request note searching for every educational question. The assistant can automatically retrieve relevant content from their saved materials.
-
-## Architecture
+## Application Architecture
 
 The application follows an LLM orchestration workflow:
 
@@ -217,9 +233,23 @@ The application follows an LLM orchestration workflow:
 
 - Supabase Auth handles user authentication.
 - Row Level Security restricts access to each user's own records.
-- Uploaded files are stored in private storage.
+- Uploaded files are stored in private Supabase Storage.
 - User-specific data is accessed through authenticated Supabase clients.
 - Sensitive API keys are maintained through environment variables or Streamlit secrets.
+- The Supabase service role key is kept server-side and is never exposed to users.
+
+## Deployment
+
+The application is deployed using **Streamlit Community Cloud**.
+
+**Live Application:** https://ai-study-assistant-tooll.streamlit.app/
+
+Deployment configuration:
+
+- GitHub repository: `streaming-tool-using-ai-assistant`
+- Branch: `main`
+- Main application file: `streamlit_app.py`
+- Secrets: Configured through Streamlit Community Cloud.
 
 ## Future Improvements
 
@@ -229,7 +259,7 @@ The application follows an LLM orchestration workflow:
 - Source citations for retrieved document passages.
 - LangSmith tracing and evaluation.
 - More advanced AI agent workflows.
-- Improved deployment and scalability.
+- Improved document processing and scalability.
 
 ## Author
 
@@ -237,4 +267,5 @@ The application follows an LLM orchestration workflow:
 
 B.Tech – Computer Science and Engineering (AI & ML)
 
-GitHub: [@vsambashivareddy2038](https://github.com/vsambashivareddy2038)
+- **GitHub:** [@vsambashivareddy2038](https://github.com/vsambashivareddy2038)
+- **Live Project:** [AI Study Assistant](https://ai-study-assistant-tooll.streamlit.app/)

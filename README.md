@@ -8,7 +8,7 @@ Powered by Groq's `openai/gpt-oss-120b` model, the application demonstrates prac
 
 🚀 **[Try AI Study Assistant](https://ai-study-assistant-tooll.streamlit.app/)**
 
-**GitHub Repository:** [Streaming Tool-Using AI Assistant](https://github.com/vsambashivareddy2038/streaming-tool-using-ai-assistant)
+**GitHub Repository:** [AI Study Assistant](https://github.com/vsambashivareddy2038/ai-study-assistant)
 
 ## Features
 
@@ -66,7 +66,7 @@ Powered by Groq's `openai/gpt-oss-120b` model, the application demonstrates prac
 ## Project Structure
 
 ```text
-level2capstone/
+ai-study-assistant/
 │
 ├── .streamlit/
 │   └── secrets.toml          # Local secrets (not committed)
@@ -104,9 +104,9 @@ level2capstone/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/vsambashivareddy2038/streaming-tool-using-ai-assistant.git
+git clone https://github.com/vsambashivareddy2038/ai-study-assistant.git
 
-cd streaming-tool-using-ai-assistant
+cd ai-study-assistant
 ```
 
 ### 2. Create and Activate a Virtual Environment
@@ -246,7 +246,7 @@ The application is deployed using **Streamlit Community Cloud**.
 
 Deployment configuration:
 
-- GitHub repository: `streaming-tool-using-ai-assistant`
+- GitHub repository: `ai-study-assistant`
 - Branch: `main`
 - Main application file: `streamlit_app.py`
 - Secrets: Configured through Streamlit Community Cloud.

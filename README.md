@@ -1,108 +1,240 @@
-# Streaming Tool-Using AI Assistant
+# AI Study Assistant – Streaming, Tool Calling & Document Retrieval
 
-A conversational AI assistant built with Python, LangChain, and Groq's LLM API. It supports streaming responses, conversation history, structured outputs, and real Python tool execution.
+A full-stack AI Study Assistant built using **Python, LangChain, Groq, Streamlit, and Supabase**. The application allows users to interact with an AI assistant, save private study notes, upload documents, and retrieve relevant information automatically.
+
+Powered by Groq's `openai/gpt-oss-120b` model, the assistant supports streaming responses, tool calling, structured outputs, automatic note retrieval, persistent chat history, and usage monitoring.
 
 ## Features
 
-- **Conversational memory:** Maintains conversation history across user interactions.
-- **Streaming responses:** Displays generated responses incrementally.
-- **Tool calling:** Integrates a calculator, local notes search, and date/time utility.
-- **Input validation:** Uses Pydantic to validate model-generated tool arguments.
-- **Parallel execution:** Executes independent tool calls concurrently.
-- **Structured outputs:** Uses Pydantic schemas for validated classification results.
-- **Reliability:** Implements retry handling, request timeouts, and error handling.
-- **Monitoring:** Records token usage, latency, retries, tool calls, and estimated API cost.
+### AI Assistant & LLM Orchestration
+- **Conversational AI:** Interact with an LLM through a conversational interface.
+- **Streaming responses:** Display AI-generated responses incrementally.
+- **Tool calling:** Execute Python tools through LangChain tool integration.
+- **Automatic note retrieval:** Automatically search relevant saved notes and uploaded documents when answering educational questions.
+- **Context-aware responses:** Generate answers using retrieved user-provided study materials.
+- **Structured outputs:** Use Pydantic schemas to validate model-generated classification results.
+
+### User Authentication & Data Management
+- **User authentication:** Email/password signup and login using Supabase Auth.
+- **Private study notes:** Create and save notes associated with individual user accounts.
+- **Document uploads:** Upload TXT, PDF, and DOCX files.
+- **Document text extraction:** Extract text from uploaded documents for searching and retrieval.
+- **Private document storage:** Store uploaded files in Supabase Storage.
+- **Persistent chat history:** Save and retrieve conversations across sessions.
+- **Note management:** View and delete individual saved notes.
+- **Conversation management:** Maintain separate chat sessions and delete saved conversations.
+
+### Reliability & Monitoring
+- **Input validation:** Validate tool arguments and structured outputs.
+- **Parallel execution:** Execute independent tool calls concurrently where applicable.
+- **Retry handling:** Retry supported transient API failures.
+- **Request timeouts:** Configure model request timeouts.
+- **Usage protection:** Enforce daily API usage limits.
+- **Request monitoring:** Track latency, token usage, retries, and tool calls.
+- **Error handling:** Handle API, authentication, and application errors.
 
 ## Technology Stack
 
-- Python
-- LangChain
-- LangChain-Groq
-- Groq API
-- Pydantic
-- Python-dotenv
-- ThreadPoolExecutor
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| LLM | Groq – `openai/gpt-oss-120b` |
+| LLM Orchestration | LangChain |
+| LLM Integration | LangChain-Groq |
+| Frontend | Streamlit |
+| Authentication | Supabase Auth |
+| Database | Supabase (PostgreSQL) |
+| File Storage | Supabase Storage |
+| Data Validation | Pydantic |
+| Document Processing | pypdf, python-docx |
+| Environment Management | Python-dotenv |
+| Parallel Execution | ThreadPoolExecutor |
 
 ## Project Structure
 
 ```text
-streaming-tool-using-ai-assistant/
+level2capstone/
+│
+├── .streamlit/
+│   └── secrets.toml
+│
+├── notes/
+│   └── study_notes.txt
+│
 ├── app.py
+├── streamlit_app.py
 ├── tools.py
+├── limits.py
 ├── schemas.py
 ├── reliability.py
 ├── monitoring.py
-├── notes/
+│
+├── supabase_setup.sql
+├── requirements.txt
 ├── .env.example
 ├── .gitignore
-├── requirements.txt
 └── README.md
 ```
 
-## Installation
+**File responsibilities:**
 
-1. Clone the repository:
+| File | Responsibility |
+|---|---|
+| `app.py` | LLM initialization, prompts, classification, streaming, and orchestration |
+| `streamlit_app.py` | Streamlit interface, authentication, notes, uploads, and chat management |
+| `tools.py` | Calculator, note search, date/time, and tool registry |
+| `limits.py` | API usage limits and Supabase quota management |
+| `schemas.py` | Pydantic models and structured output schemas |
+| `reliability.py` | Retry logic and error handling |
+| `monitoring.py` | Token usage, latency, retries, and request metrics |
+| `supabase_setup.sql` | Database tables, RLS policies, and storage configuration |
 
-   ```bash
-   git clone https://github.com/vsambashivareddy2038/streaming-tool-using-ai-assistant.git
-   cd streaming-tool-using-ai-assistant
-   ```
+## Installation & Setup
 
-2. Create and activate a virtual environment.
+### 1. Clone the repository
 
-3. Install dependencies:
+```bash
+git clone https://github.com/vsambashivareddy2038/streaming-tool-using-ai-assistant.git
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+cd streaming-tool-using-ai-assistant
+```
 
-4. Create a `.env` file and configure your Groq API key:
+### 2. Create and activate a virtual environment
 
-   ```env
-   GROQ_API_KEY=your_groq_api_key
-   ```
+```bash
+python -m venv venv
+```
 
-5. Run the application:
+Windows PowerShell:
 
-   ```bash
-   python app.py
-   ```
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root using `.env.example` as a reference.
+
+```env
+GROQ_API_KEY=your_groq_api_key
+
+SUPABASE_URL=your_supabase_project_url
+
+SUPABASE_ANON_KEY=your_supabase_publishable_or_anon_key
+
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+```
+
+**Important:**
+- Obtain your Groq API key from the Groq developer platform.
+- Obtain your Supabase URL and publishable/anon key from your Supabase project settings.
+- The service role key is used only for privileged server-side quota operations.
+- Never expose the service role key or commit your `.env` file to GitHub.
+
+### 5. Configure Supabase
+
+1. Create a Supabase project.
+2. Open the Supabase SQL Editor.
+3. Execute the SQL statements from `supabase_setup.sql`.
+4. Configure the required authentication settings.
+5. Ensure the private storage bucket and Row Level Security (RLS) policies are configured.
+
+The database setup creates the required tables and security policies for private user notes, chat sessions, and chat messages.
+
+### 6. Run the application
+
+Start the Streamlit application:
+
+```bash
+streamlit run streamlit_app.py
+```
+
+Open the local URL displayed in your terminal, usually:
+
+```text
+http://localhost:8501
+```
 
 ## Available Tools
 
 | Tool | Function |
 |---|---|
-| Calculator | Evaluates validated arithmetic expressions |
-| Notes Search | Searches local study notes |
+| Calculator | Evaluates validated mathematical expressions |
+| Notes Search | Searches the authenticated user's private notes and uploaded documents |
 | Date and Time | Retrieves the computer's local date and time |
 
-## Example Commands
+The assistant determines when note retrieval is relevant and calls the search tool automatically for suitable educational questions.
+
+## Document Upload Support
+
+Users can upload:
+
+- `.txt` – Plain text documents
+- `.pdf` – PDF documents
+- `.docx` – Microsoft Word documents
+
+The application extracts document text and saves it with the authenticated user's notes. This content can subsequently be retrieved to answer questions and summarize study materials.
+
+## Example Interactions
 
 ```text
-Calculate 25 * 4
-Search my notes for supervised learning
+Explain Python decorators.
+
+Summarize my uploaded Deloitte document.
+
+Compare supervised and unsupervised learning.
+
+Explain Random Forest using my study notes.
+
+Calculate 125 * 48.
+
 What is the current date and time?
-/classify Explain binary search
 ```
+
+Users do not need to explicitly request note searching for every educational question. The assistant can automatically retrieve relevant content from their saved materials.
 
 ## Architecture
 
-The application uses LangChain to orchestrate model interactions and tool execution. The LLM generates tool requests, the Python application validates and executes them, and the results are returned to the model for a final response.
+The application follows an LLM orchestration workflow:
 
-## Scope
+1. The user sends a question through the Streamlit interface.
+2. The application maintains the user's conversation history.
+3. The LLM processes the request and determines whether a tool is required.
+4. Relevant private notes and uploaded documents are retrieved when necessary.
+5. Python tools execute the requested operations.
+6. Tool results are returned to the LLM.
+7. The assistant generates a final response using the available context.
+8. Conversations and user data are persisted in Supabase.
+9. Request metrics are recorded for monitoring and usage protection.
 
-This project demonstrates LLM orchestration and software reliability without relying on Retrieval-Augmented Generation (RAG) or autonomous agents.
+### Security
+
+- Supabase Auth handles user authentication.
+- Row Level Security restricts access to each user's own records.
+- Uploaded files are stored in private storage.
+- User-specific data is accessed through authenticated Supabase clients.
+- Sensitive API keys are maintained through environment variables or Streamlit secrets.
 
 ## Future Improvements
 
-- Persistent conversation history using SQLite
-- Additional external API integrations
-- Improved timeout and execution isolation
-- Streamlit user interface
-- LangSmith tracing
+- Semantic search using embeddings and vector databases.
+- Advanced Retrieval-Augmented Generation (RAG) pipelines.
+- Document chunking and similarity-based retrieval.
+- Source citations for retrieved document passages.
+- LangSmith tracing and evaluation.
+- More advanced AI agent workflows.
+- Improved deployment and scalability.
 
 ## Author
 
-V Samba Shiva Reddy
+**V Samba Shiva Reddy**
 
 B.Tech – Computer Science and Engineering (AI & ML)
+
+GitHub: [@vsambashivareddy2038](https://github.com/vsambashivareddy2038)

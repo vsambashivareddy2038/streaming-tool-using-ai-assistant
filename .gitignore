@@ -1,6 +1,21 @@
+# Environment variables and secrets
 .env
-.venv/
-venv/
+.streamlit/secrets.toml
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Runtime logs
 usage_log.jsonl
+
+# Local databases and generated files
+my_chroma_db/
+
+# OS files
+.DS_Store
+Thumbs.db
